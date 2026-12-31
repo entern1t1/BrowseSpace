@@ -1,0 +1,71 @@
+# 览间 · BrowseSpace
+
+一款为 Sony Xperia XZ1 等老款安卓手机及小屏设备制作的轻量原生浏览器，以 XZ1 的屏幕和性能为主要适配目标。使用系统 WebView，支持 Android 8.0（API 26）及更新系统。白底蓝色图标，地址与搜索合一，底部常用操作，不添加广告 SDK、分析 SDK、后台服务或额外浏览引擎。
+
+## 下载
+
+- [最新 APK（GitHub Releases）](https://github.com/entern1t1/BrowseSpace/releases/latest)
+- Android 8.0 及以上；1.0.0 和 1.0.1 可以直接覆盖安装。
+- 重点适配 16:9 小屏和较老设备，实体 XZ1 未完成全功能实测。
+
+## 界面
+
+以下为 Android 11 模拟器实际运行截图，使用公开或虚构网站测试，无私人账号及记录。
+
+| 浅色首页 | 深色首页 | 搜索引擎 | 添加网址 |
+| --- | --- | --- | --- |
+| <img src="docs/home.png" width="200" alt="浅色首页" /> | <img src="docs/dark.png" width="200" alt="深色首页" /> | <img src="docs/search-providers.png" width="200" alt="设置搜索源" /> | <img src="docs/add-url.png" width="200" alt="直接输入搜索网址" /> |
+
+## 功能与使用
+
+- 地址栏可输入 HTTPS 网址或关键词，默认必应中国。设置 → 搜索引擎 → 添加网址，只需输入搜索网站首页网址（如 www.baidu.com），支持内置九种常用搜索源。陌生网站先搜索 lanjiansearchtest，然后复制完整 HTTPS 结果页地址；仅识别明确的唯一搜索参数，不保留无关跟踪参数。原有 {query} 模板仍兼容，最多保存 12 个自定义搜索源，可切换和删除。搜索服务的可达性取决于所在网络。
+- 主页快捷方式可随收藏修改；收藏及历史分别最多 300 条，长按可移除单条。最多 12 个标签，至多存在 2 个 WebView，其他标签仅保留地址和标题、切换时重新加载，因而被释放的标签不会保留前进后退栈或未提交表单。启动仅恢复当前标签；其他标签按需加载。桌面 UA 模式独立记录每个标签。
+- 底栏支持后退、前进、主页、标签和菜单；地址栏右侧刷新/停止，正在编辑时为打开。菜单含网页内查找、桌面网站、收藏、历史、分享、复制网址、翻译、清理浏览数据、设置及关于。
+- 下载网页提供的文件时，先显示 URL 和文件信息并确认，再用系统文件选择器保存。仅 HTTPS、单文件最多 256 MB、最多五次 HTTPS 重定向；同源下载可携带本网站登录 Cookie，跨源跳转不转发原 Cookie；不自动打开文件，不在后台持续下载。中断可能留下部分文件，需要检查保存位置。为减少本机文件暴露，当前不支持网页文件上传、相机、麦克风、定位请求；不会请求存储权限。
+- 原生白/深色应用外观，网页保持网站自己的样式。不宣称完整无痕模式：第一方 Cookie、站点数据与历史存在本机。设置可主动清除历史、Cookie、缓存与站点储存，保留收藏和标签地址。重新载入页面后历史会重新记录。
+
+## Microsoft / Azure 翻译
+
+使用官方 Azure Translator v3，需要用户自己的服务密钥，可选择全球资源或世纪互联中国区资源；在「更多 → 翻译 → API 设置」选择资源、地区与目标语言，配置在 Android Keystore AES-GCM 本机加密保存。
+
+- 全球：`https://api.cognitive.microsofttranslator.com/translate`；中国区：`https://api.translator.azure.cn/translate`；版本参数 `api-version=3.0`。中国区当前支持 `chinanorth`、`chinaeast2` 资源地区（按实际资源配置）。两个云的密钥与账号不互通，中国区开户有中国法人主体、ICP 许可及境内实际存在等条件，个人不一定能开通。
+- 「翻译网页」每次仅提取当前屏幕可见正文，最多 12,000 字符 / 160 段；可滚动后继续翻译。长按网页选中文字，使用原生选区菜单内「翻译选中文本」。不提取表单、输入框、密码、可编辑内容及隐藏/屏幕外文字；显示实际待提交文字、选用官方服务和字符数，请再次确认后才发送；可能产生按量费用。网页跳转/切换标签取消待处理翻译，译文只作为文本写入同一原文位置，不执行HTML或脚本。恢复原文仅恢复未被网页再次修改的节点，必要时刷新恢复原网页。
+- 没有资源密钥时，仍可主动打开 Microsoft/Bing 或百度的官方翻译网页，自己输入/复制需要翻译的文字。不会把正在浏览的地址或正文自动传给备用站点。**未验证中国大陆实际网络可达、服务费用/免费额度或账号开通结果，不保证国内可用或免费整页自动翻译。**
+- 参考官方文档：[Azure Translator v3](https://learn.microsoft.com/en-us/rest/api/translator/translator/translate?view=rest-translator-v3.0)、[世纪互联公共云差异](https://docs.azure.cn/zh-cn/ai-services/translator/reference/sovereign-clouds)、[详细翻译说明](TRANSLATION_NOTES.md)。
+
+## 安全边界
+
+仅 HTTPS 导航和下载；显式 HTTP 链接提示不安全，不放宽系统明文网络限制。拒绝 file/content/javascript/data/intent 等外部不安全 scheme，禁止文件与 content URI 访问、跨文件访问和混合内容，启用 WebView Safe Browsing，证书错误**不会**跳过。没有 JavascriptInterface；翻译仅在用户明确操作后通过有界 DOM 读取/文本更新执行。第三方 Cookie 默认关闭；系统 WebView 本身仍具有网站网络功能，并非匿名代理或追踪拦截器。外部电话、邮件、地图链接仅在网页手势后由用户二次确认，才交系统应用处理。系统 WebView 的安全更新由设备系统负责，应保持 WebView 更新。
+
+## 构建
+
+- JDK 17，Gradle 8.9，Android Gradle Plugin 8.7.3，Android SDK 35、build-tools 34.0.0 或兼容版本。包名 `com.xz1.browsespace`，minSdk 26，targetSdk 34，版本 1.0.2/code 3。
+- 没有外部运行时库。配置 `ANDROID_HOME` 或本机 `local.properties` 后，在本项目目录运行：
+
+```sh
+gradle --offline :app:assembleRelease
+```
+
+如果本机缓存尚不完整，首次可在允许联网的构建电脑上取得官方 Gradle 插件，再执行上面命令。无签名配置的 release 输出通常是 `app/build/outputs/apk/release/app-release-unsigned.apk`。首次正式发布时在授权电脑独立创建并安全保管览间签名密钥（不要放进 Git 或源码ZIP），使用 SDK 的 `zipalign`、`apksigner` 签名并验证:
+
+```sh
+zipalign -f 4 app/build/outputs/apk/release/app-release-unsigned.apk BrowseSpace-aligned.apk
+apksigner sign --ks /private/location/browsespace.jks --ks-key-alias browsespace --out BrowseSpace-1.0.2.apk BrowseSpace-aligned.apk
+apksigner verify --verbose --print-certs BrowseSpace-1.0.2.apk
+```
+
+如 Gradle 已对齐输出，仍可用 `zipalign -c 4` 检查。签名后不得再次修改 APK，未来升级始终使用同一密钥。
+
+## 当前验证与限制
+
+- 使用 Windows JDK 17、Gradle 8.9、AGP 8.7.3、SDK 35 实际构建 release APK，资源链接及 Java 编译均成功。离线环境未缓存 Android Lint 插件，实际构建命令仅跳过 lintVitalRelease；该任务未执行。APK 通过签名 v2/v3、zipalign 与 Manifest 检验。
+- 89 项地址/搜索/本地状态、37 项 HTTPS 导航/下载/外部动作、36 项 Android 实际入口静态检查、12 项官方翻译配置/端点、18 项模拟 DOM 安全提取/选择/恢复检查，共 192 项通过。1.0.1 新增 56 项搜索源地址识别/安全/兼容性检查通过。
+- Android 11 模拟器实测（360dp 及 320dp、115% 字体），共 33 项界面观察/断言：8 项初次构建，25 项最终紧凑版。验证主页、标签页新增/关闭/重启恢复、同签名覆盖安装后数据保留、必应/百度切换、自定义 HTTPS 搜索模板与明文模板拒绝、无密钥翻译提示及官方翻译网页确认、Azure 设置、关于页、示例站点 HTTPS WebView 加载、收藏/历史/页内查找、320dp 导航、深色外观及 HTTP 拒绝与重启后设置恢复。
+- 18 项模拟 DOM 测试不是 Chromium 实际翻译。尚未验证真实 Azure 翻译、实际中国大陆网络、SAF 下载全流程、外部应用启动、证书异常实际站点、完整前进后退流程及真实 Xperia XZ1。没有调用 Azure、没有提交正文和个人凭据。使用前建议在真机验证这些功能。
+- 运行源码检查：见 `tests/run_checks.py`，临时编译产物写入系统临时目录，不构建 APK。
+
+- 1.0.1 原签名覆盖安装，实际 360dp 模拟器验证设置内直接添加百度首页网址、保存合成搜索站点、强制停止重启保留及在两个搜索源间切换。1.0.2 增加真实 GitHub 关于页链接，其他生产代码未改。
+
+## 许可
+
+作者：entern1t1。个人、学习、研究及其他非商业用途可以使用、修改及再分发，须遵守 [PolyForm Noncommercial 1.0.0](LICENSE) 并保留 [NOTICE](NOTICE) 的声明；商业用途须另行获得授权。系统 Android WebView 和外部翻译服务遵循其各自许可和服务条款。
