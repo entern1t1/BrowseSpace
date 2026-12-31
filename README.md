@@ -5,7 +5,7 @@
 ## 下载
 
 - [最新 APK（GitHub Releases）](https://github.com/entern1t1/BrowseSpace/releases/latest)
-- Android 8.0 及以上；1.0.0 和 1.0.1 可以直接覆盖安装。
+- Android 8.0 及以上；此前版本可以直接覆盖安装，原设置和浏览数据保留。
 - 重点适配 16:9 小屏和较老设备，实体 XZ1 未完成全功能实测。
 
 ## 界面
@@ -26,6 +26,10 @@
 - 下载网页提供的文件时，先显示 URL 和文件信息并确认，再用系统文件选择器保存。仅 HTTPS、单文件最多 256 MB、最多五次 HTTPS 重定向；同源下载可携带本网站登录 Cookie，跨源跳转不转发原 Cookie；不自动打开文件，不在后台持续下载。中断可能留下部分文件，需要检查保存位置。为减少本机文件暴露，当前不支持网页文件上传、相机、麦克风、定位请求；不会请求存储权限。
 - 原生白/深色应用外观，网页保持网站自己的样式。不宣称完整无痕模式：第一方 Cookie、站点数据与历史存在本机。设置可主动清除历史、Cookie、缓存与站点储存，保留收藏和标签地址。重新载入页面后历史会重新记录。
 
+## 检查更新
+
+从 1.0.3 起，停留在空白首页、未输入网址时可自动检查本项目 GitHub Releases（每 12 小时至多一次正常检查），也可在「更多 → 设置 → 检查更新」手动检查。仅比较正式版本号；新版本会显示发布说明，用户可选择下载、稍后提醒或忽略该版本。下载由用户选择浏览器打开经过验证的 GitHub APK 链接，或项目发布页；不自动下载、安装或申请安装权限。联网检查只访问本项目公开更新接口，不发送浏览记录或搜索内容；无网络、接口故障或限流时不会阻止浏览。
+
 ## Microsoft / Azure 翻译
 
 使用官方 Azure Translator v3，需要用户自己的服务密钥，可选择全球资源或世纪互联中国区资源；在「更多 → 翻译 → API 设置」选择资源、地区与目标语言，配置在 Android Keystore AES-GCM 本机加密保存。
@@ -41,7 +45,7 @@
 
 ## 构建
 
-- JDK 17，Gradle 8.9，Android Gradle Plugin 8.7.3，Android SDK 35、build-tools 34.0.0 或兼容版本。包名 `com.xz1.browsespace`，minSdk 26，targetSdk 34，版本 1.0.2/code 3。
+- JDK 17，Gradle 8.9，Android Gradle Plugin 8.7.3，Android SDK 35、build-tools 34.0.0 或兼容版本。包名 `com.xz1.browsespace`，minSdk 26，targetSdk 34，版本 1.0.3/code 4。
 - 没有外部运行时库。配置 `ANDROID_HOME` 或本机 `local.properties` 后，在本项目目录运行：
 
 ```sh
@@ -52,13 +56,20 @@ gradle --offline :app:assembleRelease
 
 ```sh
 zipalign -f 4 app/build/outputs/apk/release/app-release-unsigned.apk BrowseSpace-aligned.apk
-apksigner sign --ks /private/location/browsespace.jks --ks-key-alias browsespace --out BrowseSpace-1.0.2.apk BrowseSpace-aligned.apk
-apksigner verify --verbose --print-certs BrowseSpace-1.0.2.apk
+apksigner sign --ks /private/location/browsespace.jks --ks-key-alias browsespace --out BrowseSpace-1.0.3.apk BrowseSpace-aligned.apk
+apksigner verify --verbose --print-certs BrowseSpace-1.0.3.apk
 ```
 
 如 Gradle 已对齐输出，仍可用 `zipalign -c 4` 检查。签名后不得再次修改 APK，未来升级始终使用同一密钥。
 
-## 当前验证与限制
+## 1.0.3 验证
+
+- 230 项浏览器与更新集成回归检查，以及共享更新组件 16 项 Android 原生解析检查通过。原签名升级后在 320dp / 115% 字体 Android 11 模拟器实际打开设置并点击检查更新，合成搜索源 search.example 仍保留。
+- 实际新版 APK 下载、安装提醒链路及实体 XZ1 尚未验证；联网不可用不影响正常浏览。
+
+<img src="docs/update-settings.png" width="220" alt="320dp 设置检查更新入口" />
+
+## 既有版本验证与限制
 
 - 使用 Windows JDK 17、Gradle 8.9、AGP 8.7.3、SDK 35 实际构建 release APK，资源链接及 Java 编译均成功。离线环境未缓存 Android Lint 插件，实际构建命令仅跳过 lintVitalRelease；该任务未执行。APK 通过签名 v2/v3、zipalign 与 Manifest 检验。
 - 89 项地址/搜索/本地状态、37 项 HTTPS 导航/下载/外部动作、36 项 Android 实际入口静态检查、12 项官方翻译配置/端点、18 项模拟 DOM 安全提取/选择/恢复检查，共 192 项通过。1.0.1 新增 56 项搜索源地址识别/安全/兼容性检查通过。
