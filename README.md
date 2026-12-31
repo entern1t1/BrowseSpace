@@ -26,6 +26,12 @@
 - 下载网页提供的文件时，先显示 URL 和文件信息并确认，再用系统文件选择器保存。仅 HTTPS、单文件最多 256 MB、最多五次 HTTPS 重定向；同源下载可携带本网站登录 Cookie，跨源跳转不转发原 Cookie；不自动打开文件，不在后台持续下载。中断可能留下部分文件，需要检查保存位置。为减少本机文件暴露，当前不支持网页文件上传、相机、麦克风、定位请求；不会请求存储权限。
 - 原生白/深色应用外观，网页保持网站自己的样式。不宣称完整无痕模式：第一方 Cookie、站点数据与历史存在本机。设置可主动清除历史、Cookie、缓存与站点储存，保留收藏和标签地址。重新载入页面后历史会重新记录。
 
+## 设为默认浏览器
+
+从 1.0.4 起，览间注册通用 HTTP 与 HTTPS 链接，可在「更多 → 设置 → 设为默认浏览器」进入 Android 系统选择界面，由你确认；Android 8–9 等旧系统可进入系统默认应用设置选择浏览器。应用不会自动改动默认设置。外部 HTTP 链接会尝试以 HTTPS 打开并明确提示，不放行明文访问、证书异常或不安全方案。仅支持 HTTP 网站可能无法打开。外部链接进入新标签，已有标签与搜索配置仍保留。
+
+<img src="docs/v104-default-setting-320dp.png" width="220" alt="默认浏览器设置" /> <img src="docs/v104-default-role-dialog.png" width="220" alt="Android 系统确认" /> <img src="docs/v104-default-success-320dp.png" width="220" alt="设为默认后状态" />
+
 ## 检查更新
 
 旧版需要先手动下载安装 1.0.3 一次，原签名覆盖安装。从 1.0.3 起，停留在空白首页、未输入网址时可自动检查本项目 GitHub Releases（每 12 小时至多一次正常检查），也可在「更多 → 设置 → 检查更新」手动检查。仅比较正式版本号；新版本会显示发布说明，用户可选择下载、稍后提醒或忽略该版本。下载由用户选择浏览器打开经过验证的 GitHub APK 链接，或项目发布页；不自动下载、安装或申请安装权限。联网检查只访问本项目公开更新接口，不发送浏览记录或搜索内容；无网络、接口故障或限流时不会阻止浏览。
@@ -41,7 +47,7 @@
 
 ## 安全边界
 
-仅 HTTPS 导航和下载；显式 HTTP 链接提示不安全，不放宽系统明文网络限制。拒绝 file/content/javascript/data/intent 等外部不安全 scheme，禁止文件与 content URI 访问、跨文件访问和混合内容，启用 WebView Safe Browsing，证书错误**不会**跳过。没有 JavascriptInterface；翻译仅在用户明确操作后通过有界 DOM 读取/文本更新执行。第三方 Cookie 默认关闭；系统 WebView 本身仍具有网站网络功能，并非匿名代理或追踪拦截器。外部电话、邮件、地图链接仅在网页手势后由用户二次确认，才交系统应用处理。系统 WebView 的安全更新由设备系统负责，应保持 WebView 更新。
+仅 HTTPS 导航和下载；地址栏的显式 HTTP 仍拒绝，系统传入的 HTTP 链接尝试升级为 HTTPS，不放宽系统明文网络限制。拒绝 file/content/javascript/data/intent 等外部不安全 scheme，禁止文件与 content URI 访问、跨文件访问和混合内容，启用 WebView Safe Browsing，证书错误**不会**跳过。没有 JavascriptInterface；翻译仅在用户明确操作后通过有界 DOM 读取/文本更新执行。第三方 Cookie 默认关闭；系统 WebView 本身仍具有网站网络功能，并非匿名代理或追踪拦截器。外部电话、邮件、地图链接仅在网页手势后由用户二次确认，才交系统应用处理。系统 WebView 的安全更新由设备系统负责，应保持 WebView 更新。
 
 ## 构建
 
@@ -82,3 +88,7 @@ apksigner verify --verbose --print-certs BrowseSpace-1.0.3.apk
 ## 许可
 
 作者：entern1t1。个人、学习、研究及其他非商业用途可以使用、修改及再分发，须遵守 [PolyForm Noncommercial 1.0.0](LICENSE) 并保留 [NOTICE](NOTICE) 的声明；商业用途须另行获得授权。系统 Android WebView 和外部翻译服务遵循其各自许可和服务条款。
+
+## 1.0.4 验证
+
+245 项回归与实际 Android 11 系统默认选择、HTTP/HTTPS 解析、冷/热外部链接、旧数据保留与不安全 VIEW 拒绝均通过。实体 XZ1 与 Android 8–9 未独立验证。
