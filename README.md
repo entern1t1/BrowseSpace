@@ -16,6 +16,8 @@
 | --- | --- | --- | --- |
 | <img src="docs/home.png" width="200" alt="浅色首页" /> | <img src="docs/dark.png" width="200" alt="深色首页" /> | <img src="docs/search-providers.png" width="200" alt="设置搜索源" /> | <img src="docs/add-url.png" width="200" alt="直接输入搜索网址" /> |
 
+<img src="docs/about.png" width="220" alt="关于览间与项目更新入口" />
+
 ## 功能与使用
 
 - 地址栏可输入 HTTPS 网址或关键词，默认必应中国。设置 → 搜索引擎 → 添加网址，只需输入搜索网站首页网址（如 www.baidu.com），支持内置九种常用搜索源。陌生网站先搜索 lanjiansearchtest，然后复制完整 HTTPS 结果页地址；仅识别明确的唯一搜索参数，不保留无关跟踪参数。原有 {query} 模板仍兼容，最多保存 12 个自定义搜索源，可切换和删除。搜索服务的可达性取决于所在网络。
@@ -64,7 +66,7 @@ apksigner verify --verbose --print-certs BrowseSpace-1.0.2.apk
 - 18 项模拟 DOM 测试不是 Chromium 实际翻译。尚未验证真实 Azure 翻译、实际中国大陆网络、SAF 下载全流程、外部应用启动、证书异常实际站点、完整前进后退流程及真实 Xperia XZ1。没有调用 Azure、没有提交正文和个人凭据。使用前建议在真机验证这些功能。
 - 运行源码检查：见 `tests/run_checks.py`，临时编译产物写入系统临时目录，不构建 APK。
 
-- 1.0.1 原签名覆盖安装，实际 360dp 模拟器验证设置内直接添加百度首页网址、保存合成搜索站点、强制停止重启保留及在两个搜索源间切换。1.0.2 增加真实 GitHub 关于页链接，其他生产代码未改。
+- 1.0.1 原签名覆盖安装，实际 360dp 模拟器验证设置内直接添加百度首页网址、保存合成搜索站点、强制停止重启保留及在两个搜索源间切换。1.0.2 原签名覆盖安装后，Android 11 360dp 模拟器实测关于页展示真实版本、项目主页、Releases 与许可证入口。其他生产代码未改。
 
 ## 许可
 
