@@ -10,8 +10,8 @@ with tempfile.TemporaryDirectory(prefix='browsespace-check-') as temp:
  for d in (plain,classes,mock,stub):d.mkdir(parents=True)
  (stub/'R.java').write_text('package com.xz1.browsespace; public final class R { public static final class drawable { public static final int author_avatar=1,browser_mark=2; } }',encoding='utf8')
  flags=['java','-jar',ecj,'-source','1.8','-target','1.8','-encoding','UTF-8','-proc:none']
- run(*flags,'-d',plain,*[src/x for x in ('UrlEngine.java','BrowserData.java','BrowserSecurity.java','SearchSources.java')],tests/'BrowserCoreTest.java',tests/'BrowserSecurityTest.java',tests/'SearchSourcesTest.java')
- for name in ('BrowserCoreTest','BrowserSecurityTest','SearchSourcesTest'):run('java','-cp',plain,'com.xz1.browsespace.'+name)
+ run(*flags,'-d',plain,*[src/x for x in ('UrlEngine.java','BrowserData.java','BrowserSecurity.java','SearchSources.java','DownloadHistory.java')],tests/'BrowserCoreTest.java',tests/'BrowserSecurityTest.java',tests/'SearchSourcesTest.java',tests/'DownloadHistoryTest.java')
+ for name in ('BrowserCoreTest','BrowserSecurityTest','SearchSourcesTest','DownloadHistoryTest'):run('java','-cp',plain,'com.xz1.browsespace.'+name)
  run(sys.executable,tests/'source_guards.py')
  run(*flags,'-nowarn','-classpath',android,'-d',classes,stub/'R.java',*sorted(src.glob('*.java')),tests/'TranslatorTest.java')
  run('java','-cp',str(classes)+os.pathsep+android,'com.xz1.browsespace.TranslatorTest',mock)
