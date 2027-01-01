@@ -29,6 +29,8 @@ checks={
  'download cookies same origin':'sameOrigin(spec.url,u)' in s,
  'download bounded':'DOWNLOAD_LIMIT=256L*1024*1024' in s and 'bytes+n>DOWNLOAD_LIMIT' in s,
  'independent pages and system back':'root.setVisibility(View.GONE)' in s and 'if(!secondary.isEmpty()){closeSecondary();return;}' in s,
+ 'settings dedicated location and restored theme':'openSecondary("settings","设置"' in s and 'sub.equals("settings")' in s and 'this::settings' in s,
+ 'settings preserves eight entries':'检查更新' in s and '设为默认浏览器' in s and 'this::clearBrowsing' in s and 'this::searchSettings' in s and 'translator.showSettings()' in s and 'AboutPage.show' in s,
  'download does not replace last committed page':'data.updateTab(id,l.committedUrl,l.committedTitle)' in s and 'l.committedUrl=u' in s,
  'download journal locally persisted':'DownloadHistory.decode' in s and 'putString("downloads",downloadHistory.encode())' in s,
  'download opening requires explicit action':'openDownloaded(e)' in s and 'FLAG_GRANT_READ_URI_PERMISSION' in s and 'Intent.createChooser' in s,

@@ -34,6 +34,12 @@
 
 <img src="docs/v105-menu-320dp.png" width="210" alt="底部图标菜单" /> <img src="docs/v105-tabs-320dp.png" width="210" alt="标签浮层" /> <img src="docs/v105-downloads-result-320dp.png" width="210" alt="真实下载历史" />
 
+## 设置
+
+1.0.6 起，更多 → 设置进入独立页面，顶部返回原网页。检查更新位于首项，显示当前版本；默认浏览器、搜索引擎、翻译、外观、清理、隐私和关于入口均保留。切换深浅色后仍停留设置页。320dp/115% 字体下八项完整显示，Android 11 模拟器实测如下。
+
+<img src="docs/v106-settings-320dp-light.png" width="210" alt="览间浅色设置页" /> <img src="docs/v106-settings-320dp-dark.png" width="210" alt="览间深色设置页" />
+
 ## 设为默认浏览器
 
 从 1.0.4 起，览间注册通用 HTTP 与 HTTPS 链接，可在「更多 → 设置 → 设为默认浏览器」进入 Android 系统选择界面，由你确认；Android 8–9 等旧系统可进入系统默认应用设置选择浏览器。应用不会自动改动默认设置。外部 HTTP 链接会尝试以 HTTPS 打开并明确提示，不放行明文访问、证书异常或不安全方案。仅支持 HTTP 网站可能无法打开。外部链接进入新标签，已有标签与搜索配置仍保留。
