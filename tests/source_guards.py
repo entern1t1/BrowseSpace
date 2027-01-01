@@ -3,7 +3,9 @@ from pathlib import Path
 import re,xml.etree.ElementTree as ET
 p=Path(__file__).resolve().parents[1];src=p/'app/src/main/java/com/xz1/browsespace';s=(src/'MainActivity.java').read_text();t=(src/'Translator.java').read_text();security=(src/'BrowserSecurity.java').read_text();d=(src/'BrowserData.java').read_text();alljava='\n'.join(x.read_text() for x in src.glob('*.java'));m=ET.parse(p/'app/src/main/AndroidManifest.xml').getroot();ns='{http://schemas.android.com/apk/res/android}';app=m.find('application');perms={x.get(ns+'name') for x in m.findall('uses-permission')}
 checks={
- 'only INTERNET permission':perms=={'android.permission.INTERNET'},
+ 'only network/user-confirmed install permission':perms=={'android.permission.INTERNET','android.permission.REQUEST_INSTALL_PACKAGES'},
+ 'APK installation only from completed record and user authorization':'ApkInstallGuard.eligible(e)' in s and 'ACTION_MANAGE_UNKNOWN_APP_SOURCES' in s and 'canRequestPackageInstalls()' in s and 'pendingInstallId' in s,
+ 'APK system installer uses explicit read grant':'setDataAndType(u,ApkInstallGuard.MIME)' in s and 'ClipData.newRawUri(e.name,u)' in s and 'FLAG_GRANT_READ_URI_PERMISSION' in s and 'startActivity(i)' in s,
  'no cleartext':app.get(ns+'usesCleartextTraffic')=='false',
  'no backup':app.get(ns+'allowBackup')=='false',
  'no service or receiver':not app.findall('service') and not app.findall('receiver'),
